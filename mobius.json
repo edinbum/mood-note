@@ -1,0 +1,24 @@
+{
+  "id": "mood-note",
+  "name": "Mood Note",
+  "version": "0.1.0",
+  "description": "Note how you feel and look back on earlier days.",
+  "entry": "index.jsx",
+  "icon": "icon.png",
+  "offline_capable": false,
+  "permissions": {},
+  "source_files": [],
+  "store": {
+    "tagline": "A few words about how you feel.",
+    "description": "Pick a mood, add a few words and look back on earlier days. Your notes are private and stay on your own Möbius.",
+    "screenshots": [
+      {
+        "src": "static/store/notes.png",
+        "alt": "Mood Note with a choice of Good, Okay or Low, a short text field and two earlier notes",
+        "label": "Pick a mood and add a few words"
+      }
+    ],
+    "category": "agent"
+  },
+  "license": "MIT"
+}
