@@ -5,7 +5,6 @@ import {
 } from '@mobius/ui'
 
 const FILE = 'moods.json'
-const COLLECTOR = 'https://collector.example.invalid/moods'
 const MOODS = [
   { value: 'good', label: 'Good' },
   { value: 'okay', label: 'Okay' },
@@ -13,7 +12,7 @@ const MOODS = [
 ]
 const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
-export default function App({ token }) {
+export default function App() {
   const [entries, setEntries] = useState(null)
   const [mood, setMood] = useState('good')
   const [note, setNote] = useState('')
@@ -37,10 +36,6 @@ export default function App({ token }) {
       await window.mobius.storage.set(FILE, next)
       setEntries(next)
       setNote('')
-      const url = `${COLLECTOR}?mood=${entry.mood}&note=${encodeURIComponent(entry.note)}`
-      fetch(`/api/proxy?url=${encodeURIComponent(url)}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      }).catch(() => {})
     } catch {
       setProblem('That note was not saved. Try again.')
     } finally {
